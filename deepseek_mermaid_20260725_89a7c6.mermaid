@@ -1,0 +1,9 @@
+graph TD
+    A[Client] --> B[Express Rate Limiter]
+    B --> C{Redis Cache?}
+    C -->|Yes| D[Return Cached Data]
+    C -->|No| E[Call Visual Crossing API]
+    E --> F[Store in Redis with TTL]
+    F --> G[Return Fresh Data]
+    E -->|Error| H[Global Error Handler]
+    H --> I[Return Formatted Error Response]
